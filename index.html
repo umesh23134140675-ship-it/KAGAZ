@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5ee">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta
+      name="description"
+      content="KAGAZ is an app for university students, built around previous-year questions."
+    >
+    <title>KAGAZ — Your next study session starts here</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172a25;
+        --muted: #52635b;
+        --paper: #f6f5ee;
+        --green: #245c46;
+        --lime: #d7ed9b;
+        --line: #d9ded3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #a55027;
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        z-index: 1;
+        padding: 0.75rem 1rem;
+        transform: translateY(-160%);
+        background: white;
+        border-radius: 0.5rem;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .site-header,
+      .hero,
+      .about,
+      .site-footer {
+        width: min(1120px, calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 1.5rem;
+      }
+
+      .wordmark {
+        font-size: 1.25rem;
+        font-weight: 850;
+        letter-spacing: 0.16em;
+        text-decoration: none;
+      }
+
+      .header-note {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 610px;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 3rem;
+        padding-block: 4rem 6rem;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0 0 1.4rem;
+        color: var(--green);
+        font-size: 0.76rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: #d27b4f;
+        content: "";
+      }
+
+      h1,
+      h2,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin-bottom: 1.35rem;
+        font-size: clamp(3.2rem, 6vw, 5.7rem);
+        font-weight: 650;
+        letter-spacing: -0.075em;
+        line-height: 0.99;
+      }
+
+      h1 span {
+        color: var(--green);
+      }
+
+      .hero-copy {
+        max-width: 490px;
+        margin-bottom: 2rem;
+        color: var(--muted);
+        font-size: 1.14rem;
+        line-height: 1.7;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 3.35rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.8rem 1.35rem;
+        border: 1px solid var(--green);
+        border-radius: 999px;
+        background: var(--green);
+        color: white;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 160ms ease, transform 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: #194733;
+      }
+
+      .artwork {
+        position: relative;
+        display: grid;
+        min-height: 390px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 48% 48% 2rem 2rem;
+        background: var(--lime);
+      }
+
+      .artwork::before,
+      .artwork::after {
+        position: absolute;
+        width: 16rem;
+        height: 16rem;
+        border: 1px solid rgb(23 42 37 / 14%);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .artwork::after {
+        width: 21rem;
+        height: 21rem;
+      }
+
+      .paper-stack {
+        position: relative;
+        z-index: 1;
+        width: min(250px, 70%);
+        padding: 2rem 1.75rem;
+        transform: rotate(-5deg);
+        border: 1px solid #e6e5d8;
+        border-radius: 0.5rem;
+        background: #fffefa;
+        box-shadow: 12px 18px 0 rgb(23 42 37 / 9%), 0 24px 48px rgb(23 42 37 / 12%);
+      }
+
+      .paper-label {
+        margin-bottom: 1.4rem;
+        color: var(--green);
+        font-size: 0.7rem;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+      }
+
+      .paper-title {
+        margin-bottom: 1.3rem;
+        font-family: Georgia, serif;
+        font-size: 1.6rem;
+        line-height: 1.15;
+      }
+
+      .paper-line {
+        height: 1px;
+        margin-top: 0.85rem;
+        background: #dfe3da;
+      }
+
+      .paper-line.short {
+        width: 67%;
+      }
+
+      .paper-mark {
+        position: absolute;
+        right: 1.6rem;
+        bottom: 1.4rem;
+        display: grid;
+        width: 2.5rem;
+        height: 2.5rem;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--lime);
+        color: var(--green);
+        font-size: 1.2rem;
+      }
+
+      .about {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 4rem;
+        padding-block: 4.5rem 6rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .about h2 {
+        max-width: 380px;
+        margin-bottom: 0;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 620;
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+      }
+
+      .about-copy {
+        max-width: 570px;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.8;
+      }
+
+      .about-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      .site-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 1.5rem 2rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .site-footer p {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding-block: 4rem 4.5rem;
+        }
+
+        h1 {
+          max-width: 560px;
+          font-size: clamp(3.2rem, 13vw, 5rem);
+        }
+
+        .artwork {
+          min-height: 340px;
+        }
+
+        .about {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+          padding-block: 3.5rem 4rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .site-header,
+        .hero,
+        .about,
+        .site-footer {
+          width: min(100% - 2rem, 1120px);
+        }
+
+        .header-note {
+          max-width: 10rem;
+          text-align: right;
+        }
+
+        .site-footer {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="KAGAZ home">KAGAZ</a>
+      <span class="header-note">For university students, by design.</span>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">A fresh way to prepare</p>
+          <h1 id="hero-title">Make room for <span>what matters.</span></h1>
+          <p class="hero-copy">
+            KAGAZ is an app for university students, built around previous-year questions.
+            Find a thoughtful place to begin your next study session.
+          </p>
+          <a class="button" href="#about">Discover KAGAZ <span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
+        <div class="artwork" aria-hidden="true">
+          <div class="paper-stack">
+            <p class="paper-label">KAGAZ · STUDY NOTES</p>
+            <p class="paper-title">A good question is a good place to start.</p>
+            <div class="paper-line"></div>
+            <div class="paper-line"></div>
+            <div class="paper-line short"></div>
+            <span class="paper-mark">✳</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow">Made for your studies</p>
+          <h2 id="about-title">Past questions. A clearer place to start.</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            Preparing for university exams can feel like a lot. KAGAZ brings the focus
+            back to previous-year questions, giving students a simple starting point
+            for their study routine.
+          </p>
+          <p>
+            Whether you are planning a study session or deciding what to revise next,
+            let the questions guide you.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="wordmark">KAGAZ</p>
+      <p>Made for the next question, and the one after that.</p>
+    </footer>
+  </body>
+</html>
